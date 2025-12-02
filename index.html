@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Envelope Message</title>
+
+<style>
+  body {
+    font-family: "Playfair Display", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #dcefff;
+    overflow: hidden;
+  }
+
+  .container {
+    position: relative;
+    width: 800px;
+    height: 520px;
+    cursor: pointer;
+  }
+
+  /* Floating Hearts */
+  .hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 25px;
+    color: #ff5f87;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.9; }
+    100% { transform: translateY(-200px) scale(1.4); opacity: 0; }
+  }
+
+  .envelope {
+    width: 100%;
+    height: 100%;
+    background: #a8c9ff;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #7fb0ff;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transition: transform 0.6s;
+    transform-origin: top;
+    z-index: 3;
+  }
+
+  .container.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .letter {
+    position: absolute;
+    width: 90%;
+    height: 88%;
+    background: white;
+    top: 20%;
+    left: 5%;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    transition: transform 0.6s, opacity 0.4s;
+    opacity: 0;
+    transform: translateY(40px);
+    overflow-y: auto;
+    z-index: 1;
+  }
+
+  .container.open .letter {
+    opacity: 1;
+    transform: translateY(-20px);
+  }
+
+  .message-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #3a5fa8;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" onclick="this.classList.toggle('open')">
+
+  <!-- Floating Hearts -->
+  <div class="hearts">
+    <div class="heart" style="left: 20%; animation-delay: 0s;">❤</div>
+    <div class="heart" style="left: 50%; animation-delay: 1s;">❤</div>
+    <div class="heart" style="left: 80%; animation-delay: 2s;">❤</div>
+  </div>
+
+  <div class="envelope">
+    <div class="flap"></div>
+
+    <div class="letter">
+      <div class="message-title">Hi babe, Happy 6th Monthsary!</div>
+
+      <p>Halfway na tayo, and honestly, I don’t even know where to start. It still feels overwhelming, in a good way, that we found our way back to each other. That we’re here again, celebrating us, our growth, and the months we’ve survived together. Six months may not seem long to some people, but for us, it holds so many stories, lessons, pains, and joys. And I’m grateful for every moment that led us back to this point.</p>
+      <p>I’ve tried remembering everything we went through, from my birthday, to how we slowly reconnected, to how we fell apart again. It was chaotic, messy, and stressful,but despite all of it, I still thank God. Because everything we faced made us stronger and more mature. It taught us how to love better, forgive deeper, and choose each other in a more intentional way.</p>
+      <p>Babe, you know my condition , and you know how hard it is for me to open up, not just myself, but all the parts of me that I’m still learning to understand. And yet, I trust you with them. I pray you never get tired of me,  even when I feel like I’m too much, I hope you still see me as someone worth staying with. I want to be your rest, your comfort, your peace, even if I can be exhausting sometimes.
+      <p>I wish for more months with you, then years, then a lifetime. I want a future with you, a real one. I don’t ever want to stop loving you. And I promise to keep trying my best to understand you, to be patient with you, to support you, and to love you in the way you deserve to be loved.</p>
+
+      <p>You are my safe place.<br>
+      My emotional support.<br>
+      My home.</p>
+
+      <p>I love you, always.</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
